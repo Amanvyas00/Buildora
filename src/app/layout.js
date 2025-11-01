@@ -1,5 +1,12 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import ClientLayout from "./app"; // 👈 import wrapper
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
+import ScrollToTopButton from "@/components/ScrollToTopButton";
+
+
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,7 +29,8 @@ export default function RootLayout({ children }) {
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <ClientLayout>{children}</ClientLayout>
+        <ScrollToTopButton/>
       </body>
     </html>
   );
